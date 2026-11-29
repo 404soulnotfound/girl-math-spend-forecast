@@ -1,0 +1,169 @@
+{
+  "audit": {
+    "raw_rows": 1067371,
+    "cancelled_rows": 19494,
+    "non_positive_qty_rows": 22950,
+    "non_positive_price_rows": 6207,
+    "missing_customer_id_rows": 243007,
+    "missing_description_rows": 4382,
+    "partial_dec_2011_rows": 15801,
+    "clean_uk_rows": 709449,
+    "unique_uk_customers": 5329,
+    "unique_uk_invoices": 32835,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-11-30 17:37:00"
+  },
+  "silhouette_scores": {
+    "2": 0.29965855370929473,
+    "3": 0.3184437509872779,
+    "4": 0.269967615220322,
+    "5": 0.2779060771299144,
+    "6": 0.2687777865290183,
+    "7": 0.26372049373608114,
+    "8": 0.25017412887271184
+  },
+  "pca_explained_variance_2d": 0.7463530087778176,
+  "spender_types": [
+    {
+      "Cluster": 0,
+      "Count": 1021,
+      "Pct": 22.137901127493496,
+      "Recency_Med": 22.0,
+      "Freq_Med": 11.0,
+      "Monetary_Med": 3762.8500000000004,
+      "Basket_Med": 341.15250000000003,
+      "HolidayShare_Mean": 0.29900192820696614,
+      "SpenderType": "Splurgers (VIPs)"
+    },
+    {
+      "Cluster": 3,
+      "Count": 1420,
+      "Pct": 30.789245446660885,
+      "Recency_Med": 137.5,
+      "Freq_Med": 4.0,
+      "Monetary_Med": 1219.6100000000001,
+      "Basket_Med": 356.74687500000005,
+      "HolidayShare_Mean": 0.21279051373831148,
+      "SpenderType": "Regulars"
+    },
+    {
+      "Cluster": 1,
+      "Count": 912,
+      "Pct": 19.774501300954032,
+      "Recency_Med": 232.0,
+      "Freq_Med": 1.0,
+      "Monetary_Med": 409.615,
+      "Basket_Med": 235.56,
+      "HolidayShare_Mean": 0.8902523388491639,
+      "SpenderType": "Holiday Shoppers"
+    },
+    {
+      "Cluster": 2,
+      "Count": 1259,
+      "Pct": 27.29835212489159,
+      "Recency_Med": 284.0,
+      "Freq_Med": 1.0,
+      "Monetary_Med": 245.48000000000002,
+      "Basket_Med": 161.35,
+      "HolidayShare_Mean": 0.03168676385346021,
+      "SpenderType": "Occasional / Lapsed"
+    }
+  ],
+  "timeseries": {
+    "val_holt_winters": {
+      "MAE": 50038.203870881036,
+      "RMSE": 52805.69452673668,
+      "MAPE_pct": 10.066293758353307
+    },
+    "val_seasonal_ridge": {
+      "MAE": 52175.23959941231,
+      "RMSE": 61723.75753418168,
+      "MAPE_pct": 10.578338635643497
+    },
+    "selected_model": "Holt-Winters",
+    "test_metrics": {
+      "MAE": 369079.90855824697,
+      "RMSE": 377840.31268667436,
+      "MAPE_pct": 42.07469401866666
+    }
+  },
+  "regression": {
+    "panel_rows": 79793,
+    "train_rows": 60192,
+    "val_rows": 9490,
+    "test_rows": 10111,
+    "val_table": [
+      {
+        "Model": "Naive (Last Month Spend)",
+        "MAE": 146.36521211801895,
+        "RMSE": 1017.7210600109349,
+        "R2": 0.10099353338012085
+      },
+      {
+        "Model": "Ridge Regression",
+        "MAE": 154.45292842882188,
+        "RMSE": 947.2408691829122,
+        "R2": 0.22119963258759356
+      },
+      {
+        "Model": "Poly2 + Ridge",
+        "MAE": 197.54269775459312,
+        "RMSE": 1038.0861119255449,
+        "R2": 0.06465451506708209
+      },
+      {
+        "Model": "Log-Target Ridge",
+        "MAE": 198.50134535273904,
+        "RMSE": 4864.810538849268,
+        "R2": -19.541736544729368
+      }
+    ],
+    "best_model": "Ridge Regression",
+    "test_naive": {
+      "Model": "Naive (Last Month Spend)",
+      "MAE": 201.26448936801506,
+      "RMSE": 1064.5003395759718,
+      "R2": -0.28260668673233114
+    },
+    "test_best": {
+      "Model": "Ridge Regression",
+      "MAE": 213.32960254805204,
+      "RMSE": 742.7863211702501,
+      "R2": 0.37550396427977606
+    },
+    "test_slices": [
+      {
+        "SpenderType": "Holiday Shoppers",
+        "Rows": 1842,
+        "MeanActual": 36.324679695982624,
+        "MeanPredicted": 107.17661156365911,
+        "MAE": 119.2187430091555,
+        "RMSE": 142.8255417720303
+      },
+      {
+        "SpenderType": "Occasional / Lapsed",
+        "Rows": 2469,
+        "MeanActual": 2.6992790603483194,
+        "MeanPredicted": 100.38426414509146,
+        "MAE": 99.33354873333948,
+        "RMSE": 104.51544815097947
+      },
+      {
+        "SpenderType": "Regulars",
+        "Rows": 2877,
+        "MeanActual": 38.11306916927356,
+        "MeanPredicted": 138.7645318593454,
+        "MAE": 148.6923740749108,
+        "RMSE": 179.92528098157823
+      },
+      {
+        "SpenderType": "Splurgers (VIPs)",
+        "Rows": 2923,
+        "MeanActual": 501.32946972288744,
+        "MeanPredicted": 431.9660160981563,
+        "MAE": 432.546080979937,
+        "RMSE": 1361.8217813342003
+      }
+    ]
+  }
+}
